@@ -1,0 +1,611 @@
+/* ===================================================== */
+/* RESET */
+/* ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ===================================================== */
+/* HTML */
+/* ===================================================== */
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* ===================================================== */
+/* BODY */
+/* ===================================================== */
+
+body{
+    font-family:Arial,sans-serif;
+    color:white;
+    line-height:1.6;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+    background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #071126,
+            #0b1020,
+            #111827
+        );
+    position:relative;
+}
+
+/* ===================================================== */
+/* BACKGROUND GLOW */
+/* ===================================================== */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:-20%;
+    z-index:-2;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0,188,212,0.18), transparent 20%),
+        radial-gradient(circle at 80% 20%, rgba(139,92,246,0.18), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(236,72,153,0.15), transparent 20%),
+        radial-gradient(circle at 40% 50%, rgba(59,130,246,0.12), transparent 18%);
+    filter:blur(80px);
+    animation:
+        bgMove 12s infinite alternate ease-in-out,
+        bgRotate 35s infinite linear;
+}
+
+/* ===================================================== */
+/* ANIMATIONS */
+/* ===================================================== */
+
+@keyframes bgMove{
+    0%{
+        transform:translate(0px,0px) scale(1);
+    }
+    100%{
+        transform:translate(-40px,-30px) scale(1.1);
+    }
+}
+
+@keyframes bgRotate{
+    from{
+        rotate:0deg;
+    }
+    to{
+        rotate:360deg;
+    }
+}
+
+/* ===================================================== */
+/* HEADER */
+/* ===================================================== */
+
+.site-header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    min-height:95px;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* ===================================================== */
+/* HEADER LEFT */
+/* ===================================================== */
+
+.header-title{
+    display:flex;
+    align-items:center;
+    flex-shrink:0;
+}
+
+/* ===================================================== */
+/* LOGO LINK */
+/* ===================================================== */
+
+.logo-link{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    text-decoration:none;
+}
+
+/* ===================================================== */
+/* MENU LOGO */
+/* ===================================================== */
+
+.menu-logo{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 0 20px rgba(0,188,212,0.4);
+    transition:0.3s;
+}
+
+.menu-logo:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 30px rgba(0,229,255,0.8);
+}
+
+/* ===================================================== */
+/* HEADER TEXT */
+/* ===================================================== */
+
+.header-title a{
+    color:white;
+    text-decoration:none;
+    font-size:32px;
+    font-weight:bold;
+    letter-spacing:1px;
+    transition:0.3s;
+    text-shadow:0 0 10px rgba(0,229,255,0.5);
+}
+
+.header-title a:hover{
+    color:#00e5ff;
+    text-shadow:
+        0 0 15px #00e5ff,
+        0 0 30px #00e5ff;
+}
+
+/* ===================================================== */
+/* NAVIGATION */
+/* ===================================================== */
+
+nav{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+}
+
+nav ul{
+    display:flex;
+    align-items:center;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00e5ff;
+    text-shadow:
+        0 0 10px #00e5ff,
+        0 0 20px #00e5ff;
+}
+
+/* ===================================================== */
+/* HERO */
+/* ===================================================== */
+
+.hero{
+    height:620px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ===================================================== */
+/* HERO TEXT */
+/* ===================================================== */
+
+.hero-text{
+    background:rgba(0,0,0,0.28);
+    backdrop-filter:blur(10px);
+    padding:45px 55px;
+    border-radius:30px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+}
+
+/* ===================================================== */
+/* TYPING EFFECT */
+/* ===================================================== */
+
+.typing{
+    display:inline-block;
+    font-size:68px;
+    font-weight:bold;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    border-right:3px solid #00e5ff;
+    padding-right:8px;
+    text-shadow:
+        0 0 10px #00e5ff,
+        0 0 20px #00e5ff,
+        0 0 35px #00e5ff;
+    animation:
+        typing 3.5s steps(24,end) forwards,
+        cursorBlink 0.8s infinite;
+}
+
+@keyframes typing{
+    from{
+        width:0;
+    }
+    to{
+        width:24ch;
+    }
+}
+
+@keyframes cursorBlink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+.hero-text p{
+    margin-top:20px;
+    font-size:22px;
+    color:#d1d5db;
+}
+
+/* ===================================================== */
+/* CONTAINER */
+/* ===================================================== */
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    padding-top:120px;
+    padding-bottom:70px;
+    flex:1;
+}
+
+/* ===================================================== */
+/* PAGE TITLES / INTRO */
+/* ===================================================== */
+
+.gallery-title{
+    font-size:52px;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.page-intro{
+    margin-bottom:40px;
+    font-size:20px;
+    color:#d1d5db;
+    max-width:900px;
+}
+
+/* ===================================================== */
+/* CARDS */
+/* ===================================================== */
+
+.cards,
+.stats-cards,
+.info-cards{
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    flex-wrap:wrap;
+    gap:35px;
+    margin-bottom:70px;
+}
+
+/* ===================================================== */
+/* CARD */
+/* ===================================================== */
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    padding:35px;
+    backdrop-filter:blur(14px);
+    transition:0.4s;
+    width:320px;
+    min-height:230px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 15px 35px rgba(0,188,212,0.22);
+}
+
+.card h2{
+    margin-bottom:15px;
+    font-size:32px;
+}
+
+.card p{
+    color:#d1d5db;
+    font-size:18px;
+}
+
+.card-icon{
+    font-size:38px;
+    margin-bottom:14px;
+}
+
+/* ===================================================== */
+/* ABOUT */
+/* ===================================================== */
+
+.about{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:450px;
+    max-width:100%;
+    border-radius:25px;
+    transition:0.4s;
+}
+
+.about img:hover{
+    transform:scale(1.03);
+    box-shadow:0 15px 40px rgba(0,188,212,0.25);
+}
+
+.about-content{
+    flex:1;
+    min-width:280px;
+}
+
+.about-content h2{
+    font-size:36px;
+    margin-bottom:18px;
+}
+
+.about-content p{
+    font-size:18px;
+    color:#d1d5db;
+    margin-bottom:10px;
+}
+
+/* ===================================================== */
+/* GALLERY */
+/* ===================================================== */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:35px;
+    margin-top:10px;
+}
+
+/* ===================================================== */
+/* GALLERY ITEM */
+/* ===================================================== */
+
+.gallery-item{
+    background:rgba(255,255,255,0.05);
+    border-radius:25px;
+    overflow:hidden;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.gallery-item:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,188,212,0.2);
+}
+
+/* ===================================================== */
+/* GALLERY IMAGE */
+/* ===================================================== */
+
+.gallery img,
+.gallery-image{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    display:block;
+    cursor:pointer;
+}
+
+/* ===================================================== */
+/* GALLERY INFO */
+/* ===================================================== */
+
+.gallery-info{
+    padding:25px;
+}
+
+.gallery-info h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.gallery-info p{
+    color:#d1d5db;
+    font-size:16px;
+}
+
+/* ===================================================== */
+/* LIGHTBOX */
+/* ===================================================== */
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.lightbox-image{
+    max-width:90%;
+    max-height:90%;
+    border-radius:20px;
+}
+
+.close-lightbox{
+    position:absolute;
+    top:25px;
+    right:40px;
+    font-size:45px;
+    cursor:pointer;
+}
+
+/* ===================================================== */
+/* FORM */
+/* ===================================================== */
+
+.contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+}
+
+/* ===================================================== */
+/* INPUTS */
+/* ===================================================== */
+
+.contact-form input,
+.contact-form textarea{
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.contact-form textarea{
+    min-height:180px;
+    resize:vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color:#ccc;
+}
+
+/* ===================================================== */
+/* BUTTON */
+/* ===================================================== */
+
+.contact-form button{
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg, #00bcd4, #8b5cf6);
+    transition:0.4s;
+}
+
+.contact-form button:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 30px rgba(0,188,212,0.35);
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+footer{
+    margin-top:auto;
+    text-align:center;
+    padding:25px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(10px);
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* ===================================================== */
+/* RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:1100px){
+    .gallery{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+
+@media(max-width:768px){
+    .site-header{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .header-title a{
+        font-size:24px;
+    }
+
+    .menu-logo{
+        width:45px;
+        height:45px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        gap:16px;
+    }
+
+    .container{
+        padding-top:80px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        height:500px;
+    }
+
+    .hero-text{
+        width:90%;
+        padding:30px;
+    }
+
+    .typing{
+        font-size:38px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    .gallery-title{
+        font-size:38px;
+    }
+}

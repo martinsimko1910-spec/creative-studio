@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Studio - Formulár</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="header-title">
+            <a href="./index.html" class="logo-link">
+                <img src="logo.png" alt="Creative Studio Logo" title="Úvodná stránka" class="menu-logo">
+                <span>Creative Studio</span>
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="./index.html">Úvod</a></li>
+                <li><a href="./onas.html">O nás</a></li>
+                <li><a href="./galeria.html">Galéria</a></li>
+                <li><a href="./formular.html">Formulár</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <h1 class="gallery-title">Kontaktný formulár</h1>
+
+        <div class="page-intro">
+            <p>Máš otázku alebo projekt? Kontaktuj nás pomocou formulára.</p>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Meno"
+                required
+                minlength="5"
+                maxlength="128"
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+                maxlength="256"
+            >
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Telefónne číslo"
+                minlength="7"
+            >
+
+            <input
+                type="text"
+                name="subject"
+                placeholder="Predmet"
+                required
+                minlength="3"
+                maxlength="128"
+            >
+
+            <textarea
+                name="message"
+                placeholder="Text správy"
+                required
+                minlength="5"
+            ></textarea>
+
+            <button type="submit">Odoslať</button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Creative Studio</p>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
