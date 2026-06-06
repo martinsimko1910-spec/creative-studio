@@ -3,14 +3,14 @@
 /* ===================================================== */
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    margin:0; /* odstráni predvolené okraje */
+    padding:0; /* odstráni predvolené vnútorné odsadenie */
+    box-sizing:border-box; /* veľkosť prvku počíta aj s paddingom a borderom */
 }
 
 img{
-    max-width:100%;
-    display:block;
+    max-width:100%; /* obrázok sa nezväčší viac než rodič */
+    display:block; /* odstráni medzeru pod obrázkom */
 }
 
 /* ===================================================== */
@@ -18,7 +18,7 @@ img{
 /* ===================================================== */
 
 html{
-    scroll-behavior:smooth;
+    scroll-behavior:smooth; /* plynulý pohyb pri preskoku na kotvu */
 }
 
 /* ===================================================== */
@@ -26,13 +26,13 @@ html{
 /* ===================================================== */
 
 body{
-    font-family:Arial,sans-serif;
-    color:white;
-    line-height:1.6;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    overflow-x:hidden;
+    font-family:Arial,sans-serif; /* základný font stránky */
+    color:white; /* farba textu */
+    line-height:1.6; /* väčší riadkový odstup */
+    min-height:100vh; /* aspoň výška obrazovky */
+    display:flex; /* footer sa dá vytlačiť dole */
+    flex-direction:column; /* prvky idú pod seba */
+    overflow-x:hidden; /* zakáže horizontálny scroll */
     background:
         linear-gradient(
             135deg,
@@ -40,8 +40,8 @@ body{
             #071126,
             #0b1020,
             #111827
-        );
-    position:relative;
+        ); /* tmavé futuristické pozadie */
+    position:relative; /* základ pre pseudo-element */
 }
 
 /* ===================================================== */
@@ -49,40 +49,40 @@ body{
 /* ===================================================== */
 
 body::before{
-    content:"";
-    position:fixed;
-    inset:-20%;
-    z-index:-2;
+    content:""; /* vytvorí pseudo-element */
+    position:fixed; /* drží sa na pozadí pri scrollovaní */
+    inset:-20%; /* presah mimo obrazovky */
+    z-index:-2; /* ide za všetok obsah */
     background:
         radial-gradient(circle at 20% 30%, rgba(0,188,212,0.18), transparent 20%),
         radial-gradient(circle at 80% 20%, rgba(139,92,246,0.18), transparent 20%),
         radial-gradient(circle at 50% 80%, rgba(236,72,153,0.15), transparent 20%),
-        radial-gradient(circle at 40% 50%, rgba(59,130,246,0.12), transparent 18%);
-    filter:blur(80px);
+        radial-gradient(circle at 40% 50%, rgba(59,130,246,0.12), transparent 18%); /* svetelné kruhy v pozadí */
+    filter:blur(80px); /* rozmaže svetlá */
     animation:
         bgMove 12s infinite alternate ease-in-out,
-        bgRotate 35s infinite linear;
+        bgRotate 35s infinite linear; /* pohyb a rotácia pozadia */
 }
 
 /* ===================================================== */
-/* ANIMATIONS */
+/* ANIMÁCIE POZADIA */
 /* ===================================================== */
 
 @keyframes bgMove{
     0%{
-        transform:translate(0px,0px) scale(1);
+        transform:translate(0px,0px) scale(1); /* štart */
     }
     100%{
-        transform:translate(-40px,-30px) scale(1.1);
+        transform:translate(-40px,-30px) scale(1.1); /* jemný posun a zväčšenie */
     }
 }
 
 @keyframes bgRotate{
     from{
-        rotate:0deg;
+        rotate:0deg; /* začiatok rotácie */
     }
     to{
-        rotate:360deg;
+        rotate:360deg; /* plná rotácia */
     }
 }
 
@@ -91,18 +91,18 @@ body::before{
 /* ===================================================== */
 
 .site-header{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    width:100%;
-    min-height:95px;
-    padding:20px 60px;
-    background:rgba(0,0,0,0.35);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(255,255,255,0.08);
+    position:sticky; /* header ostáva hore pri scrollovaní */
+    top:0; /* prilepí sa na vrch */
+    z-index:1000; /* je nad obsahom */
+    display:flex; /* rozloženie na ľavú a pravú časť */
+    justify-content:space-between; /* logo vľavo, menu vpravo */
+    align-items:center; /* vertikálne zarovnanie */
+    width:100%; /* cez celú šírku */
+    min-height:95px; /* výška headera */
+    padding:20px 60px; /* vnútorné odsadenie */
+    background:rgba(0,0,0,0.35); /* priesvitné pozadie */
+    backdrop-filter:blur(12px); /* sklenený efekt */
+    border-bottom:1px solid rgba(255,255,255,0.08); /* jemná čiara dole */
 }
 
 /* ===================================================== */
@@ -110,9 +110,9 @@ body::before{
 /* ===================================================== */
 
 .header-title{
-    display:flex;
-    align-items:center;
-    flex-shrink:0;
+    display:flex; /* drží logo a text v jednom riadku */
+    align-items:center; /* vertikálne centrovanie */
+    flex-shrink:0; /* nedeformuje sa pri zmenšovaní */
 }
 
 /* ===================================================== */
@@ -120,10 +120,10 @@ body::before{
 /* ===================================================== */
 
 .logo-link{
-    display:flex;
-    align-items:center;
-    gap:15px;
-    text-decoration:none;
+    display:flex; /* logo + text vedľa seba */
+    align-items:center; /* zarovnanie na stred */
+    gap:15px; /* medzera medzi obrázkom a textom */
+    text-decoration:none; /* bez podčiarknutia */
 }
 
 /* ===================================================== */
@@ -131,17 +131,17 @@ body::before{
 /* ===================================================== */
 
 .menu-logo{
-    width:55px;
-    height:55px;
-    object-fit:cover;
-    border-radius:14px;
-    box-shadow:0 0 20px rgba(0,188,212,0.4);
-    transition:0.3s;
+    width:55px; /* šírka loga */
+    height:55px; /* výška loga */
+    object-fit:cover; /* oreže obraz bez deformácie */
+    border-radius:14px; /* zaoblené rohy */
+    box-shadow:0 0 20px rgba(0,188,212,0.4); /* jemné podsvietenie */
+    transition:0.3s; /* plynulý hover efekt */
 }
 
 .menu-logo:hover{
-    transform:scale(1.05);
-    box-shadow:0 0 30px rgba(0,229,255,0.8);
+    transform:scale(1.05); /* mierne zväčšenie */
+    box-shadow:0 0 30px rgba(0,229,255,0.8); /* silnejší glow */
 }
 
 /* ===================================================== */
@@ -149,20 +149,20 @@ body::before{
 /* ===================================================== */
 
 .header-title a{
-    color:white;
-    text-decoration:none;
-    font-size:32px;
-    font-weight:bold;
-    letter-spacing:1px;
-    transition:0.3s;
-    text-shadow:0 0 10px rgba(0,229,255,0.5);
+    color:white; /* farba textu */
+    text-decoration:none; /* bez linkového podčiarknutia */
+    font-size:32px; /* veľkosť názvu */
+    font-weight:bold; /* tučný text */
+    letter-spacing:1px; /* medzery medzi písmenami */
+    transition:0.3s; /* plynulá zmena farby */
+    text-shadow:0 0 10px rgba(0,229,255,0.5); /* jemné svietenie textu */
 }
 
 .header-title a:hover{
-    color:#00e5ff;
+    color:#00e5ff; /* zmena farby pri hoveri */
     text-shadow:
         0 0 15px #00e5ff,
-        0 0 30px #00e5ff;
+        0 0 30px #00e5ff; /* výraznejší glow pri hoveri */
 }
 
 /* ===================================================== */
@@ -170,44 +170,43 @@ body::before{
 /* ===================================================== */
 
 nav{
-    margin-left:auto;
-    display:flex;
-    align-items:center;
+    margin-left:auto; /* posunie menu doprava */
+    display:flex; /* zarovnanie položiek */
+    align-items:center; /* stredové zarovnanie */
 }
 
 nav ul{
-    display:flex;
-    align-items:center;
-    list-style:none;
-    gap:30px;
+    display:flex; /* položky vedľa seba */
+    align-items:center; /* zarovnanie */
+    list-style:none; /* bez odrážok */
+    gap:30px; /* medzery medzi odkazmi */
 }
 
 nav ul li a{
-    color:white;
-    text-decoration:none;
-    font-size:18px;
-    transition:0.3s;
+    color:white; /* základná farba */
+    text-decoration:none; /* bez podčiarknutia */
+    font-size:18px; /* veľkosť textu */
+    transition:0.3s; /* plynulý prechod */
 }
 
 nav ul li a:hover{
-    color:#00e5ff;
+    color:#00e5ff; /* zmena farby pri hoveri */
     text-shadow:
         0 0 10px #00e5ff,
-        0 0 20px #00e5ff;
+        0 0 20px #00e5ff; /* svetelný efekt za textom */
 }
-
 /* ===================================================== */
 /* HERO */
 /* ===================================================== */
 
 .hero{
-    height:620px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
+    height:620px; /* výška úvodnej sekcie */
+    display:flex; /* centrovanie obsahu */
+    justify-content:center; /* horizontálne vycentrovanie */
+    align-items:center; /* vertikálne vycentrovanie */
+    text-align:center; /* text na stred */
+    position:relative; /* pre prípadné vrstvenie */
+    overflow:hidden; /* schová pretekanie */
 }
 
 /* ===================================================== */
@@ -215,54 +214,54 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .hero-text{
-    background:rgba(0,0,0,0.28);
-    backdrop-filter:blur(10px);
-    padding:45px 55px;
-    border-radius:30px;
-    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+    background:rgba(0,0,0,0.28); /* polopriesvitný panel */
+    backdrop-filter:blur(10px); /* sklenený efekt */
+    padding:45px 55px; /* vnútorné odsadenie */
+    border-radius:30px; /* zaoblené rohy */
+    box-shadow:0 10px 40px rgba(0,0,0,0.35); /* tieň pod panelom */
 }
 
 /* ===================================================== */
-/* TYPING EFFECT */
+/* TYPING EFEKT */
 /* ===================================================== */
 
 .typing{
-    display:inline-block;
-    font-size:68px;
-    font-weight:bold;
-    white-space:nowrap;
-    overflow:hidden;
-    width:0;
-    border-right:3px solid #00e5ff;
-    padding-right:8px;
+    display:inline-block; /* aby sa dala meniť šírka */
+    font-size:68px; /* veľký nadpis */
+    font-weight:bold; /* tučné písmo */
+    white-space:nowrap; /* text sa neláme */
+    overflow:hidden; /* schová časť textu */
+    width:0; /* štartuje od nuly */
+    border-right:3px solid #00e5ff; /* samotný blikajúci kurzor */
+    padding-right:8px; /* medzera medzi textom a kurzorom */
     text-shadow:
         0 0 10px #00e5ff,
         0 0 20px #00e5ff,
-        0 0 35px #00e5ff;
+        0 0 35px #00e5ff; /* podsvietenie textu */
     animation:
         typing 3.5s steps(24,end) forwards,
-        cursorBlink 0.8s infinite;
+        cursorBlink 0.8s infinite; /* písanie + blikanie kurzora */
 }
 
 @keyframes typing{
     from{
-        width:0;
+        width:0; /* ešte nič nevidno */
     }
     to{
-        width:24ch;
+        width:24ch; /* text sa postupne odhalí */
     }
 }
 
 @keyframes cursorBlink{
     50%{
-        border-color:transparent;
+        border-color:transparent; /* kurzor v polovici zmizne */
     }
 }
 
 .hero-text p{
-    margin-top:20px;
-    font-size:22px;
-    color:#d1d5db;
+    margin-top:20px; /* odsadenie od nadpisu */
+    font-size:22px; /* veľkosť popisu */
+    color:#d1d5db; /* jemná sivá farba */
 }
 
 /* ===================================================== */
@@ -270,12 +269,12 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .container{
-    width:90%;
-    max-width:1300px;
-    margin:auto;
-    padding-top:120px;
-    padding-bottom:70px;
-    flex:1;
+    width:90%; /* šírka obsahu */
+    max-width:1300px; /* maximálna šírka */
+    margin:auto; /* centrovanie */
+    padding-top:120px; /* miesto pod headerom */
+    padding-bottom:70px; /* spodné odsadenie */
+    flex:1; /* vyplní zvyšok výšky */
 }
 
 /* ===================================================== */
@@ -283,18 +282,17 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .gallery-title{
-    font-size:52px;
-    margin-bottom:10px;
-    font-weight:700;
+    font-size:52px; /* veľký nadpis */
+    margin-bottom:10px; /* priestor pod ním */
+    font-weight:700; /* tučné písmo */
 }
 
 .page-intro{
-    margin-bottom:40px;
-    font-size:20px;
-    color:#d1d5db;
-    max-width:900px;
+    margin-bottom:40px; /* priestor pod úvodom */
+    font-size:20px; /* veľkosť textu */
+    color:#d1d5db; /* jemne sivý odtieň */
+    max-width:900px; /* obmedzí dĺžku riadku */
 }
-
 /* ===================================================== */
 /* CARDS */
 /* ===================================================== */
@@ -302,12 +300,12 @@ nav ul li a:hover{
 .cards,
 .stats-cards,
 .info-cards{
-    display:flex;
-    justify-content:center;
-    align-items:stretch;
-    flex-wrap:wrap;
-    gap:35px;
-    margin-bottom:70px;
+    display:flex; /* karty vedľa seba */
+    justify-content:center; /* centrovanie */
+    align-items:stretch; /* rovnaká výška */
+    flex-wrap:wrap; /* zalamovanie na menších obrazovkách */
+    gap:35px; /* medzery medzi kartami */
+    margin-bottom:70px; /* priestor pod sekciou */
 }
 
 /* ===================================================== */
@@ -315,37 +313,37 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:28px;
-    padding:35px;
-    backdrop-filter:blur(14px);
-    transition:0.4s;
-    width:320px;
-    min-height:230px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
+    background:rgba(255,255,255,0.05); /* jemne priesvitné pozadie */
+    border:1px solid rgba(255,255,255,0.08); /* tenký svetlý okraj */
+    border-radius:28px; /* zaoblené rohy */
+    padding:35px; /* vnútorný priestor */
+    backdrop-filter:blur(14px); /* sklenený efekt */
+    transition:0.4s; /* plynulý hover */
+    width:320px; /* šírka karty */
+    min-height:230px; /* minimálna výška */
+    display:flex; /* obsah vo vnútri */
+    flex-direction:column; /* obsah pod seba */
+    justify-content:center; /* zvislé centrovanie */
 }
 
 .card:hover{
-    transform:translateY(-10px) scale(1.02);
-    box-shadow:0 15px 35px rgba(0,188,212,0.22);
+    transform:translateY(-10px) scale(1.02); /* karta sa zdvihne a jemne zväčší */
+    box-shadow:0 15px 35px rgba(0,188,212,0.22); /* glow pod kartou */
 }
 
 .card h2{
-    margin-bottom:15px;
-    font-size:32px;
+    margin-bottom:15px; /* priestor pod nadpisom */
+    font-size:32px; /* veľkosť nadpisu */
 }
 
 .card p{
-    color:#d1d5db;
-    font-size:18px;
+    color:#d1d5db; /* jemná farba textu */
+    font-size:18px; /* veľkosť textu */
 }
 
 .card-icon{
-    font-size:38px;
-    margin-bottom:14px;
+    font-size:38px; /* veľkosť ikonky */
+    margin-bottom:14px; /* priestor pod ikonou */
 }
 
 /* ===================================================== */
@@ -353,49 +351,48 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .about{
-    display:flex;
-    align-items:center;
-    gap:50px;
-    flex-wrap:wrap;
+    display:flex; /* obrázok a text vedľa seba */
+    align-items:center; /* vertikálne zarovnanie */
+    gap:50px; /* medzera medzi stĺpcami */
+    flex-wrap:wrap; /* na menšej obrazovke sa zalomí */
 }
 
 .about img{
-    width:450px;
-    max-width:100%;
-    border-radius:25px;
-    transition:0.4s;
+    width:450px; /* šírka obrázka */
+    max-width:100%; /* nezmenší sa cez rodiča */
+    border-radius:25px; /* zaoblené rohy */
+    transition:0.4s; /* plynulý hover */
 }
 
 .about img:hover{
-    transform:scale(1.03);
-    box-shadow:0 15px 40px rgba(0,188,212,0.25);
+    transform:scale(1.03); /* jemné zväčšenie */
+    box-shadow:0 15px 40px rgba(0,188,212,0.25); /* svietenie za obrázkom */
 }
 
 .about-content{
-    flex:1;
-    min-width:280px;
+    flex:1; /* text zaberie zvyšok miesta */
+    min-width:280px; /* aby sa nezúžil príliš */
 }
 
 .about-content h2{
-    font-size:36px;
-    margin-bottom:18px;
+    font-size:36px; /* veľkosť podnadpisu */
+    margin-bottom:18px; /* priestor pod ním */
 }
 
 .about-content p{
-    font-size:18px;
-    color:#d1d5db;
-    margin-bottom:10px;
+    font-size:18px; /* veľkosť odstavca */
+    color:#d1d5db; /* jemná sivá */
+    margin-bottom:10px; /* odstup medzi odsekmi */
 }
-
 /* ===================================================== */
 /* GALLERY */
 /* ===================================================== */
 
 .gallery{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:35px;
-    margin-top:10px;
+    display:grid; /* mriežka */
+    grid-template-columns:repeat(3, 1fr); /* 3 stĺpce */
+    gap:35px; /* medzery */
+    margin-top:10px; /* priestor hore */
 }
 
 /* ===================================================== */
@@ -403,16 +400,16 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .gallery-item{
-    background:rgba(255,255,255,0.05);
-    border-radius:25px;
-    overflow:hidden;
-    backdrop-filter:blur(10px);
-    transition:0.4s;
+    background:rgba(255,255,255,0.05); /* priesvitné pozadie */
+    border-radius:25px; /* zaoblené rohy */
+    overflow:hidden; /* schová pretekanie obrázka */
+    backdrop-filter:blur(10px); /* sklenený efekt */
+    transition:0.4s; /* plynulý hover */
 }
 
 .gallery-item:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 40px rgba(0,188,212,0.2);
+    transform:translateY(-8px); /* jemné zdvihnutie */
+    box-shadow:0 15px 40px rgba(0,188,212,0.2); /* podsvietenie */
 }
 
 /* ===================================================== */
@@ -421,11 +418,11 @@ nav ul li a:hover{
 
 .gallery img,
 .gallery-image{
-    width:100%;
-    height:240px;
-    object-fit:cover;
-    display:block;
-    cursor:pointer;
+    width:100%; /* obrázok vyplní kontajner */
+    height:240px; /* pevná výška */
+    object-fit:cover; /* oreže bez deformácie */
+    display:block; /* odstráni medzeru */
+    cursor:pointer; /* naznačí klikateľnosť */
 }
 
 /* ===================================================== */
@@ -433,17 +430,17 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .gallery-info{
-    padding:25px;
+    padding:25px; /* vnútorný priestor */
 }
 
 .gallery-info h3{
-    font-size:22px;
-    margin-bottom:8px;
+    font-size:22px; /* nadpis pod obrázkom */
+    margin-bottom:8px; /* odstup */
 }
 
 .gallery-info p{
-    color:#d1d5db;
-    font-size:16px;
+    color:#d1d5db; /* jemná sivá */
+    font-size:16px; /* menší text */
 }
 
 /* ===================================================== */
@@ -451,27 +448,27 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .lightbox{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.92);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:9999;
+    position:fixed; /* prekryje celú obrazovku */
+    inset:0; /* od okraja po okraj */
+    background:rgba(0,0,0,0.92); /* tmavé pozadie */
+    display:none; /* predvolene skrytý */
+    justify-content:center; /* centrovanie */
+    align-items:center; /* centrovanie */
+    z-index:9999; /* úplne navrchu */
 }
 
 .lightbox-image{
-    max-width:90%;
-    max-height:90%;
-    border-radius:20px;
+    max-width:90%; /* nepresiahne obrazovku */
+    max-height:90%; /* nepresiahne obrazovku */
+    border-radius:20px; /* zaoblené rohy */
 }
 
 .close-lightbox{
-    position:absolute;
-    top:25px;
-    right:40px;
-    font-size:45px;
-    cursor:pointer;
+    position:absolute; /* fixné umiestnenie */
+    top:25px; /* od vrchu */
+    right:40px; /* od pravého okraja */
+    font-size:45px; /* veľké X */
+    cursor:pointer; /* klikateľné */
 }
 
 /* ===================================================== */
@@ -479,37 +476,33 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .contact-form{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-    padding:40px;
-    border-radius:25px;
-    background:rgba(255,255,255,0.05);
-    backdrop-filter:blur(12px);
+    display:flex; /* polia pod seba */
+    flex-direction:column; /* vertikálne rozloženie */
+    gap:20px; /* medzery medzi poľami */
+    padding:40px; /* vnútorný priestor */
+    border-radius:25px; /* zaoblené rohy */
+    background:rgba(255,255,255,0.05); /* priesvitné pozadie */
+    backdrop-filter:blur(12px); /* sklenený efekt */
 }
-
-/* ===================================================== */
-/* INPUTS */
-/* ===================================================== */
 
 .contact-form input,
 .contact-form textarea{
-    padding:16px;
-    border:none;
-    border-radius:12px;
-    font-size:16px;
-    background:rgba(255,255,255,0.1);
-    color:white;
+    padding:16px; /* vnútorný priestor */
+    border:none; /* bez okraja */
+    border-radius:12px; /* zaoblenie */
+    font-size:16px; /* veľkosť písma */
+    background:rgba(255,255,255,0.1); /* tmavšie pole */
+    color:white; /* farba textu */
 }
 
 .contact-form textarea{
-    min-height:180px;
-    resize:vertical;
+    min-height:180px; /* výška textového poľa */
+    resize:vertical; /* používateľ môže meniť výšku */
 }
 
 .contact-form input::placeholder,
 .contact-form textarea::placeholder{
-    color:#ccc;
+    color:#ccc; /* farba placeholderu */
 }
 
 /* ===================================================== */
@@ -517,19 +510,19 @@ nav ul li a:hover{
 /* ===================================================== */
 
 .contact-form button{
-    padding:16px;
-    border:none;
-    border-radius:12px;
-    font-size:18px;
-    cursor:pointer;
-    color:white;
-    background:linear-gradient(45deg, #00bcd4, #8b5cf6);
-    transition:0.4s;
+    padding:16px; /* vnútorný priestor */
+    border:none; /* bez okraja */
+    border-radius:12px; /* zaoblenie */
+    font-size:18px; /* veľkosť textu */
+    cursor:pointer; /* klikateľné */
+    color:white; /* farba textu */
+    background:linear-gradient(45deg, #00bcd4, #8b5cf6); /* gradient */
+    transition:0.4s; /* plynulý hover */
 }
 
 .contact-form button:hover{
-    transform:scale(1.03);
-    box-shadow:0 10px 30px rgba(0,188,212,0.35);
+    transform:scale(1.03); /* mierne zväčšenie */
+    box-shadow:0 10px 30px rgba(0,188,212,0.35); /* glow pri hoveri */
 }
 
 /* ===================================================== */
@@ -537,12 +530,12 @@ nav ul li a:hover{
 /* ===================================================== */
 
 footer{
-    margin-top:auto;
-    text-align:center;
-    padding:25px;
-    background:rgba(0,0,0,0.35);
-    backdrop-filter:blur(10px);
-    border-top:1px solid rgba(255,255,255,0.08);
+    margin-top:auto; /* vytlačí footer dole */
+    text-align:center; /* text na stred */
+    padding:25px; /* vnútorný priestor */
+    background:rgba(0,0,0,0.35); /* priesvitný podklad */
+    backdrop-filter:blur(10px); /* sklenený efekt */
+    border-top:1px solid rgba(255,255,255,0.08); /* jemná čiara hore */
 }
 
 /* ===================================================== */
@@ -551,61 +544,61 @@ footer{
 
 @media(max-width:1100px){
     .gallery{
-        grid-template-columns:repeat(2, 1fr);
+        grid-template-columns:repeat(2, 1fr); /* 2 stĺpce na menších obrazovkách */
     }
 }
 
 @media(max-width:768px){
     .site-header{
-        flex-direction:column;
-        gap:20px;
-        padding:20px;
+        flex-direction:column; /* header prvky pod seba */
+        gap:20px; /* medzera medzi nimi */
+        padding:20px; /* menšie odsadenie */
     }
 
     .header-title a{
-        font-size:24px;
+        font-size:24px; /* menší názov */
     }
 
     .menu-logo{
-        width:45px;
-        height:45px;
+        width:45px; /* menšie logo */
+        height:45px; /* menšie logo */
     }
 
     nav ul{
-        flex-direction:column;
-        gap:16px;
+        flex-direction:column; /* menu pod seba */
+        gap:16px; /* menšie medzery */
     }
 
     .container{
-        padding-top:80px;
+        padding-top:80px; /* menej priestoru pod headerom */
     }
 
     .gallery{
-        grid-template-columns:1fr;
+        grid-template-columns:1fr; /* 1 stĺpec */
     }
 
     .hero{
-        height:500px;
+        height:500px; /* nižšia hero sekcia */
     }
 
     .hero-text{
-        width:90%;
-        padding:30px;
+        width:90%; /* textový panel širší na mobile */
+        padding:30px; /* menší padding */
     }
 
     .typing{
-        font-size:38px;
+        font-size:38px; /* menší typing nadpis */
     }
 
     .about{
-        flex-direction:column;
+        flex-direction:column; /* about pod seba */
     }
 
     .card{
-        width:100%;
+        width:100%; /* karta zaberie celú šírku */
     }
 
     .gallery-title{
-        font-size:38px;
+        font-size:38px; /* menší titulok */
     }
 }
